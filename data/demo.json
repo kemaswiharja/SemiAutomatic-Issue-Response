@@ -1,0 +1,583 @@
+{
+ "P": [
+  {
+   "id": 1,
+   "t": 22.3,
+   "src": "TikTok",
+   "conn": "Crawler mitra",
+   "mod": "video",
+   "h": "Akun wisudawan A",
+   "f": 182000,
+   "e": 15400,
+   "raw": "Video 0:48 direkam di dalam tenda → ASR",
+   "text": "\"Ini wisuda apa kondangan ya, panas banget di dalam tenda, AC-nya nggak kerasa, toga basah keringat.\"",
+   "iss": "I1",
+   "s": -0.8,
+   "st": "kontra",
+   "emo": "kesal",
+   "c": 0.91
+  },
+  {
+   "id": 2,
+   "t": 22.9,
+   "src": "X",
+   "conn": "Brand24",
+   "mod": "teks",
+   "h": "Akun wisudawan B",
+   "f": 2300,
+   "e": 410,
+   "text": "Bayar wisuda mahal tapi diwisuda di tenda. Fasilitasnya ke mana?",
+   "iss": "I2",
+   "s": -0.7,
+   "st": "kontra",
+   "emo": "kecewa",
+   "c": 0.94
+  },
+  {
+   "id": 3,
+   "t": 23.1,
+   "src": "Instagram",
+   "conn": "Meta Graph API",
+   "mod": "gambar",
+   "h": "Forum orang tua wisudawan",
+   "f": 12400,
+   "e": 2100,
+   "raw": "Foto antrean di luar tenda → OCR papan: \"PENDAMPING MAKS. 2 ORANG\"",
+   "text": "Caption: Jauh-jauh dari Medan, akhirnya cuma bisa nonton dari layar di luar.",
+   "iss": "I3",
+   "s": -0.6,
+   "st": "kontra",
+   "emo": "sedih",
+   "c": 0.88
+  },
+  {
+   "id": 4,
+   "t": 23.4,
+   "src": "X",
+   "conn": "Brand24",
+   "mod": "teks",
+   "h": "Akun arsitek lokal",
+   "f": 8800,
+   "e": 950,
+   "text": "Tenda sebesar itu harusnya ada sertifikat kelaikan struktur. Angin sore di selatan Bandung bukan main.",
+   "iss": "I4",
+   "s": -0.4,
+   "st": "kontra",
+   "emo": "khawatir",
+   "c": 0.83
+  },
+  {
+   "id": 5,
+   "t": 23.8,
+   "src": "YouTube",
+   "conn": "YouTube Data API",
+   "mod": "video",
+   "h": "Kanal vlog kampus",
+   "f": 45000,
+   "e": 3200,
+   "raw": "Vlog 12:10 → ASR menit 03:20",
+   "text": "\"...jujur dekorasinya bagus, panggungnya rapi, cuma memang gerah...\"",
+   "iss": "I1",
+   "s": 0.1,
+   "st": "netral",
+   "emo": "campur",
+   "c": 0.72
+  },
+  {
+   "id": 6,
+   "t": 24.2,
+   "src": "X",
+   "conn": "X API v2",
+   "mod": "teks",
+   "h": "Akun alumni",
+   "f": 5600,
+   "e": 780,
+   "text": "Zaman saya wisuda di gedung. Kampus teknologi kok wisudanya kayak hajatan. Malu sama kampus lain.",
+   "iss": "I5",
+   "s": -0.75,
+   "st": "kontra",
+   "emo": "malu",
+   "c": 0.9
+  },
+  {
+   "id": 7,
+   "t": 24.6,
+   "src": "TikTok",
+   "conn": "Crawler mitra",
+   "mod": "video",
+   "h": "Akun wisudawan C",
+   "f": 9100,
+   "e": 6200,
+   "raw": "Video 0:31 → OCR overlay: \"POV: wisuda di tenda tapi tetap bangga\"",
+   "text": "ASR: \"yang penting lulus, makasih panitia.\"",
+   "iss": "I5",
+   "s": 0.6,
+   "st": "pro",
+   "emo": "bangga",
+   "c": 0.86
+  },
+  {
+   "id": 8,
+   "t": 25,
+   "src": "Instagram",
+   "conn": "Meta Graph API",
+   "mod": "teks",
+   "h": "Akun BEM",
+   "f": 31000,
+   "e": 4100,
+   "text": "Kami membuka posko aduan wisudawan dan meminta rektorat menjelaskan alasan pemindahan lokasi serta rincian biaya.",
+   "iss": "I2",
+   "s": -0.3,
+   "st": "kontra",
+   "emo": "tegas",
+   "c": 0.89
+  },
+  {
+   "id": 9,
+   "t": 25.7,
+   "src": "X",
+   "conn": "Brand24",
+   "mod": "teks",
+   "h": "Akun orang tua D",
+   "f": 640,
+   "e": 120,
+   "text": "Hujan deras jam 2, atap tenda bocor dekat kursi orang tua. Kasihan yang sudah sepuh.",
+   "iss": "I1",
+   "s": -0.8,
+   "st": "kontra",
+   "emo": "khawatir",
+   "c": 0.93
+  },
+  {
+   "id": 10,
+   "t": 26.5,
+   "src": "Portal berita",
+   "conn": "RSS + crawler",
+   "mod": "artikel",
+   "h": "Portal berita lokal",
+   "f": 250000,
+   "e": 1800,
+   "text": "Judul: Wisuda di Tenda, Wisudawan Keluhkan Panas dan Kuota Pendamping",
+   "iss": "I3",
+   "s": -0.5,
+   "st": "netral",
+   "emo": "informatif",
+   "c": 0.81
+  },
+  {
+   "id": 11,
+   "t": 27.2,
+   "src": "X",
+   "conn": "X API v2",
+   "mod": "teks",
+   "h": "Akun dosen",
+   "f": 3100,
+   "e": 260,
+   "text": "Gedung utama sedang dipakai kegiatan lain, jadi tenda itu solusi darurat. Tapi komunikasinya telat.",
+   "iss": "I5",
+   "s": 0,
+   "st": "netral",
+   "emo": "tenang",
+   "c": 0.77
+  },
+  {
+   "id": 12,
+   "t": 33.8,
+   "src": "Portal berita",
+   "conn": "RSS + crawler",
+   "mod": "artikel",
+   "h": "Media daring nasional",
+   "f": 900000,
+   "e": 5400,
+   "text": "Judul: Polemik Wisuda di Tenda, Kampus Diminta Buka Rincian Biaya",
+   "iss": "I2",
+   "s": -0.5,
+   "st": "netral",
+   "emo": "informatif",
+   "c": 0.84
+  },
+  {
+   "id": 13,
+   "t": 34.4,
+   "src": "TikTok",
+   "conn": "Crawler mitra",
+   "mod": "video",
+   "h": "Akun info Bandung",
+   "f": 410000,
+   "e": 22000,
+   "raw": "Video ulasan 1:05 → ASR",
+   "text": "\"...yang bikin ramai bukan tendanya, tapi kenapa nggak ada penjelasan dari awal...\"",
+   "iss": "I5",
+   "s": -0.4,
+   "st": "kontra",
+   "emo": "kesal",
+   "c": 0.85
+  },
+  {
+   "id": 14,
+   "t": 35,
+   "src": "Instagram",
+   "conn": "Meta Graph API",
+   "mod": "gambar",
+   "h": "Akun panitia wisuda",
+   "f": 15000,
+   "e": 900,
+   "raw": "Infografis → OCR: \"Siaran langsung untuk keluarga di 4 titik layar\"",
+   "text": "Caption: Info sesi besok untuk keluarga wisudawan.",
+   "iss": "I3",
+   "s": 0.3,
+   "st": "pro",
+   "emo": "informatif",
+   "c": 0.9
+  }
+ ],
+ "VOL": [
+  4,
+  3,
+  5,
+  4,
+  6,
+  5,
+  3,
+  2,
+  2,
+  1,
+  1,
+  2,
+  3,
+  4,
+  6,
+  8,
+  9,
+  7,
+  6,
+  5,
+  8,
+  14,
+  38,
+  92,
+  128,
+  104,
+  77,
+  56,
+  41,
+  30,
+  24,
+  19,
+  15,
+  12,
+  18,
+  46,
+  61,
+  44,
+  31,
+  22,
+  16,
+  12,
+  9,
+  8,
+  7,
+  6,
+  5,
+  5
+ ],
+ "STK": [
+  {
+   "n": "Wisudawan",
+   "r": "Peserta wisuda",
+   "side": "Internal",
+   "p": [
+    1,
+    7
+   ]
+  },
+  {
+   "n": "Orang tua dan wali",
+   "r": "Pendamping wisudawan",
+   "side": "Eksternal",
+   "p": [
+    3,
+    9
+   ]
+  },
+  {
+   "n": "BEM",
+   "r": "Organisasi mahasiswa",
+   "side": "Internal",
+   "p": [
+    8
+   ]
+  },
+  {
+   "n": "Alumni",
+   "r": "Jejaring kampus",
+   "side": "Eksternal",
+   "p": [
+    6
+   ]
+  },
+  {
+   "n": "Dosen",
+   "r": "Sivitas akademika",
+   "side": "Internal",
+   "p": [
+    11
+   ]
+  },
+  {
+   "n": "Panitia wisuda",
+   "r": "Pelaksana acara",
+   "side": "Internal",
+   "p": [
+    14
+   ]
+  },
+  {
+   "n": "Media lokal",
+   "r": "Media",
+   "side": "Eksternal",
+   "p": [
+    10
+   ]
+  },
+  {
+   "n": "Media nasional",
+   "r": "Media",
+   "side": "Eksternal",
+   "p": [
+    12
+   ]
+  },
+  {
+   "n": "Akun info dan vlog",
+   "r": "Pembentuk opini",
+   "side": "Eksternal",
+   "p": [
+    5,
+    13
+   ]
+  },
+  {
+   "n": "Pakar struktur",
+   "r": "Suara ahli",
+   "side": "Eksternal",
+   "p": [
+    4
+   ]
+  },
+  {
+   "n": "Yayasan (YPT)",
+   "r": "Pengambil keputusan anggaran",
+   "side": "Internal",
+   "p": [],
+   "inf": 85,
+   "iss": [
+    "I2",
+    "I5"
+   ],
+   "act": "Konsultasikan"
+  },
+  {
+   "n": "LLDIKTI Wilayah IV",
+   "r": "Regulator",
+   "side": "Eksternal",
+   "p": [],
+   "inf": 70,
+   "iss": [
+    "I5"
+   ],
+   "act": "Laporkan bila diminta"
+  }
+ ],
+ "OPT": {
+  "I1": [
+   {
+    "k": "akomodatif",
+    "n": "Akui dan perbaiki cepat",
+    "ch": "Instagram dan X resmi",
+    "risk": "Rendah",
+    "d": "Kami mendengar keluhan soal panas dan atap yang bocor saat hujan di sesi siang. Untuk sesi berikutnya kami menambah pendingin dan petugas kesehatan, dan wisudawan yang terdampak kami undang ke sesi foto ulang.",
+    "why": "SOP cuaca menyediakan pendingin tambahan dan petugas kesehatan [K2]. Pada kasus serupa, penjelasan cepat ditambah sesi foto ulang memulihkan sentimen dalam sekitar 3 hari [K5].",
+    "cites": [
+     "K2",
+     "K5"
+    ]
+   },
+   {
+    "k": "informatif",
+    "n": "Jelaskan dasar pemilihan lokasi",
+    "ch": "Laman wisuda",
+    "risk": "Sedang",
+    "d": "Tenda dipakai sebagai lokasi alternatif sesuai pedoman wisuda. Struktur telah diinspeksi sebelum acara, dan ringkasan hasilnya kami unggah di laman wisuda.",
+    "why": "Pedoman mengatur syarat lokasi alternatif [K1]. Dokumen vendor memuat beban angin dan hasil inspeksi [K8].",
+    "cites": [
+     "K1",
+     "K8"
+    ]
+   },
+   {
+    "k": "dialogis",
+    "n": "Posko keluhan di lokasi",
+    "ch": "Petugas di pintu tenda",
+    "risk": "Rendah",
+    "d": "Petugas di setiap pintu tenda siap menindaklanjuti keluhan kursi, air minum, dan kipas. Pernyataan publik menyusul setelah data sesi pertama terkumpul.",
+    "why": "SOP cuaca menyebut petugas dan pendingin tambahan sebagai tindakan di tempat [K2]; pedoman wisuda menetapkan standar kenyamanan lokasi [K1].",
+    "cites": [
+     "K2",
+     "K1"
+    ]
+   }
+  ],
+  "I2": [
+   {
+    "k": "informatif",
+    "n": "Buka rincian biaya",
+    "ch": "Laman wisuda dan siaran pers",
+    "risk": "Sedang",
+    "d": "Kami mempublikasikan rincian komponen biaya wisuda, termasuk porsi sewa lokasi, dan akan memperbaruinya bila ada perubahan.",
+    "why": "Komponen biaya dapat dipublikasikan [K3]. Pedoman krisis meminta pembaruan berkala oleh satu juru bicara [K7].",
+    "cites": [
+     "K3",
+     "K7"
+    ]
+   },
+   {
+    "k": "akomodatif",
+    "n": "Akui kekecewaan tanpa defensif",
+    "ch": "X dan Instagram resmi",
+    "risk": "Rendah",
+    "d": "Kami memahami kekecewaan wisudawan dan keluarga. Kami tidak menganggap keluhan ini berlebihan, dan akan menyampaikan penjelasan lengkap besok pukul 10.00.",
+    "why": "Pada kasus serupa, respons yang menyalahkan peserta memicu lonjakan kedua [K6]. Urutan yang dianjurkan: akui lalu jelaskan [K7].",
+    "cites": [
+     "K6",
+     "K7"
+    ]
+   },
+   {
+    "k": "dialogis",
+    "n": "Audiensi dengan BEM",
+    "ch": "Pertemuan tertutup lalu ringkasan publik",
+    "risk": "Sedang",
+    "d": "Rektorat mengundang BEM untuk audiensi soal biaya dan lokasi wisuda, lalu hasilnya kami umumkan bersama.",
+    "why": "Penjelasan langsung dalam 24 jam mempercepat pemulihan sentimen [K5]; satu juru bicara menjaga pesan tetap konsisten [K7].",
+    "cites": [
+     "K5",
+     "K7"
+    ]
+   }
+  ],
+  "I3": [
+   {
+    "k": "akomodatif",
+    "n": "Tambah titik layar dan siaran",
+    "ch": "Instagram panitia",
+    "risk": "Rendah",
+    "d": "Untuk sesi berikutnya kami menambah titik layar dan area duduk teduh bagi keluarga yang tidak bisa masuk tenda.",
+    "why": "Data kapasitas menunjukkan selisih daya tampung tenda dengan jumlah pendamping [K9]; pedoman wisuda mengatur kuota pendamping [K1].",
+    "cites": [
+     "K9",
+     "K1"
+    ]
+   },
+   {
+    "k": "dialogis",
+    "n": "Posko aduan yang menjaga data pengadu",
+    "ch": "Formulir daring dan meja aduan",
+    "risk": "Rendah",
+    "d": "Keluarga dapat menyampaikan keluhan lewat formulir resmi. Identitas pengadu tidak kami publikasikan.",
+    "why": "Tanggapan tidak boleh membuka identitas pengadu [K4]; kuota dan tata tertib pendamping mengacu pada pedoman [K1].",
+    "cites": [
+     "K4",
+     "K1"
+    ]
+   },
+   {
+    "k": "informatif",
+    "n": "Jelaskan angka kapasitas",
+    "ch": "Laman wisuda",
+    "risk": "Sedang",
+    "d": "Kami menjelaskan daya tampung tenda per sesi dan alasan kuota dua pendamping, beserta rencana sesi berikutnya.",
+    "why": "Perbandingan daya tampung dan jumlah peserta tersedia [K9]; pada kasus serupa penjelasan alasan meredakan polemik [K5].",
+    "cites": [
+     "K9",
+     "K5"
+    ]
+   }
+  ],
+  "I4": [
+   {
+    "k": "informatif",
+    "n": "Publikasikan ringkasan inspeksi",
+    "ch": "Laman wisuda dan balasan utas",
+    "risk": "Rendah",
+    "d": "Struktur tenda telah diinspeksi sebelum acara dengan memperhitungkan beban angin. Ringkasan hasil inspeksi dapat dilihat di laman wisuda.",
+    "why": "Dokumen vendor memuat beban angin rencana dan hasil inspeksi [K8].",
+    "cites": [
+     "K8"
+    ]
+   },
+   {
+    "k": "akomodatif",
+    "n": "Umumkan SOP cuaca ekstrem",
+    "ch": "Instagram dan X resmi",
+    "risk": "Rendah",
+    "d": "Bila prakiraan cuaca memburuk, acara dihentikan sementara dan peserta diarahkan lewat jalur evakuasi yang sudah ditandai.",
+    "why": "SOP cuaca mengatur pemantauan prakiraan dan jalur evakuasi [K2]; batas aman struktur tercantum di dokumen vendor [K8].",
+    "cites": [
+     "K2",
+     "K8"
+    ]
+   },
+   {
+    "k": "dialogis",
+    "n": "Jawab langsung pertanyaan pakar",
+    "ch": "Balasan di utas pakar",
+    "risk": "Sedang",
+    "d": "Terima kasih atas masukannya. Data kapasitas dan spesifikasi tenda kami lampirkan; kami terbuka untuk berdiskusi.",
+    "why": "Spesifikasi dan kapasitas tenda tersedia [K8][K9].",
+    "cites": [
+     "K8",
+     "K9"
+    ]
+   }
+  ],
+  "I5": [
+   {
+    "k": "informatif",
+    "n": "Pernyataan resmi satu juru bicara",
+    "ch": "Siaran pers dan kanal resmi",
+    "risk": "Rendah",
+    "d": "Kami menjelaskan mengapa wisuda periode ini digelar di tenda, apa yang kurang, dan apa yang sudah kami perbaiki untuk sesi berikutnya.",
+    "why": "Pedoman krisis meminta satu juru bicara dengan urutan akui, jelaskan, tindak lanjut [K7]; penjelasan dalam 24 jam memulihkan sentimen pada kasus serupa [K5].",
+    "cites": [
+     "K7",
+     "K5"
+    ]
+   },
+   {
+    "k": "akomodatif",
+    "n": "Angkat cerita wisudawan setelah klarifikasi",
+    "ch": "Instagram dan TikTok resmi",
+    "risk": "Tinggi",
+    "d": "Setelah klarifikasi terbit, kami membagikan cerita wisudawan tentang perjalanan studinya, tanpa membantah keluhan yang ada.",
+    "why": "Konten positif hanya aman setelah keluhan diakui; respons yang terkesan menutupi keluhan memicu lonjakan kedua [K6]. Pemulihan pada kasus serupa diawali penjelasan [K5].",
+    "cites": [
+     "K6",
+     "K5"
+    ]
+   },
+   {
+    "k": "dialogis",
+    "n": "Umumkan rencana lokasi wisuda berikutnya",
+    "ch": "Laman wisuda",
+    "risk": "Sedang",
+    "d": "Kami membuka masukan tentang lokasi wisuda periode berikutnya dan akan mengumumkan keputusannya bulan depan.",
+    "why": "Pedoman wisuda mengatur lokasi utama dan alternatif [K1]; pembaruan berkala dianjurkan pedoman krisis [K7].",
+    "cites": [
+     "K1",
+     "K7"
+    ]
+   }
+  ]
+ }
+}

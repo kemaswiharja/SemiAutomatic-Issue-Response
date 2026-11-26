@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SemiAutomatic Issue Response</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an issue-response console for a university comms team
+   IDEA a control-room board: six stations of one pipeline, each lit as data flows through
+   PICTURE the maroon pipeline rail on top, then the live console of each layer
+   COLOUR white ground, Tel-U maroon dominant, teal for positive, amber for warnings
+   TYPE Plus Jakarta Sans (Indonesian-made) for display and text
+   LAYOUT rail across the top band; layers stacked as full-width bands; phone stacks everything */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141011);--ink:light-dark(#1c1416,#f3ecec);--mute:light-dark(#6b5f61,#ab9fa1);--line:light-dark(#ecdcdd,#3a2b2d);--panel:light-dark(#fbf6f6,#1e1618);--mar:light-dark(#8e1b22,#e2666e);--band:light-dark(#7a151c,#3a0f13);--pos:light-dark(#0d7680,#52b8c0);--warn:light-dark(#b35f00,#e8a24c);--neu:light-dark(#9a9091,#7d7274)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.top{background:var(--band);color:#fff}
+.top .mute{color:#f1d6d8}
+.lede{font-size:17px;max-width:62ch}
+.rail{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:28px}
+.rail::before{content:"";position:absolute;left:4%;right:4%;top:26px;height:3px;background:rgba(255,255,255,.25)}
+.st{position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:44px 12px 12px;color:#fff;text-decoration:none;transition:background .3s}
+.st::before{content:"";position:absolute;left:12px;top:16px;width:22px;height:22px;border-radius:50%;background:var(--band);border:3px solid rgba(255,255,255,.55);transition:background .3s,border-color .3s}
+.st.on{background:rgba(255,255,255,.2)}
+.st.on::before{background:#fff;border-color:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+.st b{display:block;font-size:15px;line-height:1.25}
+.st span{display:block;font-size:13px;color:#f1d6d8;margin-top:4px}
+.st strong{display:block;font-size:22px;margin-top:8px;font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+button,select,input,textarea{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--mar)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.st:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.btn.pri{background:var(--mar);border-color:var(--mar);color:#fff}
+.top .btn{background:#fff;color:#7a151c;border-color:#fff}
+.top .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+section.band{border-top:1px solid var(--line)}
+.lay{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.tag.m{background:var(--mar);color:#fff;border-color:var(--mar)}
+.g2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;margin-top:18px}
+.g2e{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:18px}
+.pan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.feed{max-height:620px;overflow:auto;display:grid;gap:10px;padding-right:4px}
+.post{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.post.new{border-color:var(--warn)}
+.ph{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.ph b{color:var(--ink);font-size:14px}
+.raw{font-size:13px;color:var(--mute);margin:6px 0 2px}
+.txt{margin:4px 0 8px}
+.lab{display:flex;flex-wrap:wrap;gap:6px}
+.s-neg{color:var(--mar)}.s-pos{color:var(--pos)}.s-neu{color:var(--neu)}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:inherit;paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.row{display:grid;grid-template-columns:minmax(9em,1.3fr) minmax(0,2fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.meter{height:14px;border-radius:7px;background:color-mix(in srgb,var(--neu) 25%,transparent);overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.isu{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.isu button{min-height:44px}
+.isu button[aria-pressed=true]{background:var(--mar);color:#fff;border-color:var(--mar)}
+.doc{border-left:3px solid var(--mar);padding:6px 0 6px 12px;margin-bottom:10px}
+.doc b{font-size:15px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.opt{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.opt.ok{border-color:var(--pos);box-shadow:inset 0 0 0 1px var(--pos)}
+.opt.no{opacity:.65}
+.draft{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:15px}
+.cite{font-weight:700;color:var(--mar);white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.acts .btn{flex:1 1 auto;padding:8px 10px}
+textarea,input[type=text],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.msg{font-size:13px;color:var(--mar);min-height:1em}
+.ground{font-size:14px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--pos) 12%,transparent)}
+.ground.bad{background:color-mix(in srgb,var(--mar) 14%,transparent)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin-top:12px}
+.flow div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.flow b{display:block;font-size:14px}
+@media(max-width:1000px){.opts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.rail{grid-template-columns:repeat(3,minmax(0,1fr))}.rail::before{display:none}.g2,.g2e{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rail{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;flex:none}.row{grid-template-columns:minmax(0,1fr) auto}.row .meter{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){.st,.st::before{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<h1>SemiAutomatic Issue Response: polemik wisuda di dalam tenda</h1>
+<p class="lede mute">Implementasi SIGAP enam lapis, dari unggahan media sosial sampai keputusan tim komunikasi. <span id="modeline">Mode demo: semua akun, unggahan dan angka adalah data sintetis.</span></p>
+<nav class="rail" id="rail" aria-label="Enam lapis SIGAP"></nav>
+<div class="bar">
+<button class="btn" id="run" type="button">Jalankan pipeline</button>
+<a class="btn ghost" href="#review" style="text-decoration:none;display:inline-flex;align-items:center">Ke meja review</a>
+</div>
+</div>
+</header>
+
+<section class="band" id="src" style="background:var(--panel)"><div class="wrap">
+<div class="lay"><h2>Sumber data</h2><span class="tag" id="modetag">Demo</span></div>
+<p class="mute">Mode live memanggil fungsi server <code>/api/collect</code>, yang menjalankan konektor yang kunci API-nya sudah diisi di Vercel. Google News tidak butuh kunci, jadi selalu aktif.</p>
+<div class="chips" id="conns" style="margin:12px 0"></div>
+<div class="g2e" style="margin-top:8px">
+<div><label class="small" for="q">Kata kunci pencarian</label><input type="text" id="q" value='wisuda "telkom university" tenda'></div>
+<div id="acwrap" hidden><label class="small" for="ac">Kode akses aplikasi</label><input type="text" id="ac" autocomplete="off"></div>
+</div>
+<div class="bar"><button class="btn pri" id="live" type="button">Ambil data live</button><button class="btn" id="demo" type="button">Kembali ke data demo</button></div>
+<p class="small" id="srcmsg" style="margin-top:10px"></p>
+<div id="srcres"></div>
+</div></section>
+
+<section class="band" id="l1"><div class="wrap">
+<div class="lay"><h2>Pengumpulan data multimodal</h2><span class="tag m">Lapis 1</span></div>
+<p class="mute">Konektor menarik unggahan berdasarkan kata kunci isu, mengubah video ke teks (ASR) dan gambar ke teks (OCR), lalu menormalkan semuanya ke satu skema.</p>
+<h3 style="margin-top:18px">Cara prototipe terhubung ke media sosial</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Sumber</th><th>Jalur koneksi</th><th>Yang diambil</th><th>Frekuensi</th></tr></thead>
+<tbody id="conn"></tbody></table></div>
+<p class="small mute" style="margin-top:10px">Kata kunci proyek: "wisuda tenda", "wisuda telkom", "#WisudaTelU", "tel-u tenda", "wisuda tel-u panas". Semua koneksi hanya membaca. Tidak ada posting otomatis, dan identitas akun individu disamarkan sebelum masuk dasbor (UU 27/2022 tentang Pelindungan Data Pribadi).</p>
+
+<div class="g2">
+<div>
+<h3>Aliran masuk <span class="mute small" id="feedn"></span></h3>
+<div class="feed" id="feed"></div>
+</div>
+<div class="pan">
+<h3>Coba masukkan unggahan baru</h3>
+<p class="small mute">Teks ini akan melewati analyzer sederhana di browser (kamus kata), lalu ikut mengubah semua lapis di bawah.</p>
+<label class="small" for="np">Platform</label>
+<select id="np"><option>X</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Portal berita</option></select>
+<label class="small" for="nt" style="display:block;margin-top:10px">Isi unggahan</label>
+<textarea id="nt">Kasihan orang tua harus nunggu di luar tenda, kuota pendamping cuma 2. Kecewa banget.</textarea>
+<div class="bar" style="margin-top:10px"><button class="btn pri" id="add" type="button">Masukkan ke aliran</button></div>
+<p class="msg" id="addmsg"></p>
+<h3 style="margin-top:16px">Skema yang dihasilkan</h3>
+<div class="bar" style="margin:0 0 8px"><button class="btn" id="cp" type="button">Salin skema</button><span class="small mute" id="cpm"></span></div>
+<pre id="schema"></pre>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="l2"><div class="wrap">
+<div class="lay"><h2 id="l2h">Analyzer isu</h2><span class="tag m">Lapis 2</span></div>
+<p class="mute">Sentimen, sikap dan emosi tiap unggahan; pengelompokan ke isu material; deteksi lonjakan dengan skor-z terhadap enam jam sebelumnya.</p>
+<div class="pan" style="margin-top:14px">
+<h3 id="volh">Volume penyebutan per jam</h3>
+<div class="fig" id="volf"><svg id="vol" role="img" aria-label="Grafik volume penyebutan per jam"></svg></div>
+<p class="small mute" id="spk" style="margin:8px 0 0"></p>
+</div>
+<div class="g2e">
+<div class="pan"><h3>Isu material, diurutkan menurut skor prioritas</h3><div id="isub"></div>
+<p class="small mute" style="margin:10px 0 0">Bar: proporsi negatif, netral, positif. Skor = jumlah (log keterlibatan × negativitas) per unggahan.</p></div>
+<div class="pan"><h3>Emosi dan sikap terhadap keputusan lokasi</h3><div class="chips" id="emo"></div><div style="margin-top:16px" id="stance"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="l3"><div class="wrap">
+<div class="lay"><h2>Pemetaan stakeholder dan penilaian dampak</h2><span class="tag m">Lapis 3</span></div>
+<p class="mute">Pengaruh dihitung dari jangkauan dan keterlibatan akun. Dampak dibedakan internal (sivitas, yayasan) dan eksternal (orang tua, media, regulator).</p>
+<div class="scroll" style="margin-top:14px"><table class="stack">
+<thead><tr><th>Aktor</th><th>Peran</th><th>Dampak</th><th>Pengaruh</th><th>Sikap</th><th>Isu</th><th>Tindakan</th></tr></thead>
+<tbody id="stk"></tbody></table></div>
+</div></section>
+
+<section class="band" id="l4"><div class="wrap">
+<div class="lay"><h2>Basis pengetahuan konteks</h2><span class="tag m">Lapis 4</span></div>
+<p class="mute">Knowledge graph menghubungkan stakeholder, isu, dan pengetahuan (SK, SOP, regulasi, kasus serupa). Klik sebuah isu di tengah untuk menyorot jalurnya.</p>
+<div class="pan" style="margin-top:14px">
+<div class="fig" id="kgf" style="min-height:470px"><svg id="kg" role="img" aria-label="Knowledge graph isu, stakeholder dan dokumen"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="l5"><div class="wrap">
+<div class="lay"><h2 id="l5h">Agen rekomendasi</h2><span class="tag m">Lapis 5</span></div>
+<p class="mute">Agen mengambil dokumen yang relevan dari graph, lalu menyusun tiga opsi respons yang hanya bersumber dari konteks itu. Setiap klaim membawa sitasi.</p>
+<div class="isu" id="isel" role="group" aria-label="Pilih isu"></div>
+<div class="g2e">
+<div class="pan"><h3>Konteks yang di-retrieve</h3><div id="ret"></div></div>
+<div><div class="bar" style="margin:0 0 8px"><h3 style="margin:0">Prompt ke model bahasa</h3><button class="btn" id="cpp" type="button">Salin prompt</button></div><pre id="prompt" style="max-height:330px;overflow:auto"></pre></div>
+</div>
+<p class="ground" id="gr" style="margin-top:16px"></p>
+<div class="opts" id="opts"></div>
+</div></section>
+
+<section class="band" id="review"><div class="wrap">
+<div class="lay"><h2>Review manusia dan tata kelola</h2><span class="tag m">Lapis 6</span></div>
+<p class="mute">Tim komunikasi menyetujui, mengubah, atau menolak opsi di atas. Setiap keputusan masuk audit trail dan menggeser bobot strategi untuk peringkat berikutnya.</p>
+<div class="g2" style="margin-top:14px">
+<div><h3>Audit trail</h3><div class="scroll"><table class="stack"><thead><tr><th>Waktu</th><th>Peninjau</th><th>Isu</th><th>Opsi</th><th>Keputusan</th><th>Catatan</th></tr></thead><tbody id="aud"></tbody></table></div>
+<div class="bar"><label class="small" for="who" style="flex:none">Peninjau aktif</label><select id="who" style="max-width:22em"><option>Humas</option><option>Wakil Rektor terkait</option><option>Tim Ilkom (validasi)</option></select><button class="btn" id="rst" type="button">Hapus keputusan saya</button></div></div>
+<div class="pan"><h3>Umpan balik ke sistem</h3><div id="fb"></div><p class="small mute" style="margin:10px 0 0">Bobot = (disetujui + 1) / (keputusan + 2). Opsi dengan strategi berbobot tinggi naik ke urutan pertama.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+<h2>Dari prototipe ke sistem nyata</h2>
+<p>Versi Vercel ini menjalankan konektor, klasifikasi dan agen LLM sebagai fungsi server. ASR video, OCR gambar, model IndoBERT dan knowledge graph penuh butuh server sendiri; di bawah ini komponennya.</p>
+<div class="flow">
+<div><b>Konektor</b>Brand24, X, Meta, TikTok/crawler mitra, YouTube, RSS berita; dijadwalkan tiap 15 sampai 60 menit</div>
+<div><b>Antrean</b>Redis Streams atau Kafka; satu topik per modalitas</div>
+<div><b>Worker multimodal</b>Whisper untuk ASR bahasa Indonesia, PaddleOCR untuk teks gambar</div>
+<div><b>Analyzer</b>IndoBERT atau model sejenis untuk sentimen, sikap, emosi; clustering embedding untuk isu</div>
+<div><b>Penyimpanan</b>PostgreSQL untuk unggahan, Neo4j untuk knowledge graph</div>
+<div><b>Agen</b>RAG di atas graph, model bahasa besar, pemeriksa sitasi</div>
+<div><b>Dasbor review</b>Persetujuan, audit trail, umpan balik ke peringkat</div>
+</div>
+</div></section>
+
+<script src="app.js"></script>
+</body>
+</html>

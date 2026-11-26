@@ -1,0 +1,9 @@
+{
+  "name": "semiautomatic-issue-response",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SIGAP: SemiAutomatic Issue Response. Social listening, issue analysis, stakeholder mapping, KG-grounded LLM recommendations and human review.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node tests/run.js", "dev": "node tests/devserver.js" }
+}

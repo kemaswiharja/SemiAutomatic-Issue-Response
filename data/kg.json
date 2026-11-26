@@ -1,0 +1,110 @@
+[
+ {
+  "id": "K1",
+  "ty": "SK / pedoman",
+  "n": "Pedoman penyelenggaraan wisuda",
+  "sh": "Pedoman wisuda",
+  "tags": [
+   "lokasi",
+   "kapasitas",
+   "kenyamanan",
+   "pendamping"
+  ],
+  "f": "Mengatur lokasi utama, kuota pendamping, dan syarat penggunaan lokasi alternatif."
+ },
+ {
+  "id": "K2",
+  "ty": "SOP",
+  "n": "SOP kontinjensi cuaca acara luar ruang",
+  "sh": "SOP cuaca",
+  "tags": [
+   "cuaca",
+   "kenyamanan",
+   "keselamatan"
+  ],
+  "f": "Pemantauan prakiraan cuaca, pendingin tambahan, jalur evakuasi, petugas kesehatan."
+ },
+ {
+  "id": "K3",
+  "ty": "Data internal",
+  "n": "Rincian komponen biaya wisuda",
+  "sh": "Rincian biaya",
+  "tags": [
+   "biaya",
+   "transparansi"
+  ],
+  "f": "Komponen biaya (toga, konsumsi, dokumentasi, sewa lokasi) dapat dipublikasikan."
+ },
+ {
+  "id": "K4",
+  "ty": "Regulasi",
+  "n": "UU 27/2022 Pelindungan Data Pribadi",
+  "sh": "UU PDP",
+  "tags": [
+   "data pribadi",
+   "aduan"
+  ],
+  "f": "Tanggapan dan posko aduan tidak boleh membuka identitas pengadu tanpa dasar hukum."
+ },
+ {
+  "id": "K5",
+  "ty": "Kasus serupa",
+  "n": "Kasus A: wisuda pindah ke tenda saat gedung dipakai",
+  "sh": "Kasus A",
+  "tags": [
+   "lokasi",
+   "kenyamanan",
+   "citra",
+   "komunikasi"
+  ],
+  "f": "Penjelasan alasan dalam 24 jam dan sesi foto ulang; sentimen pulih dalam sekitar 3 hari."
+ },
+ {
+  "id": "K6",
+  "ty": "Kasus serupa",
+  "n": "Kasus B: respons defensif atas keluhan biaya",
+  "sh": "Kasus B",
+  "tags": [
+   "biaya",
+   "citra",
+   "komunikasi"
+  ],
+  "f": "Pernyataan yang menyalahkan peserta memicu lonjakan kedua di media nasional."
+ },
+ {
+  "id": "K7",
+  "ty": "Pedoman",
+  "n": "Pedoman komunikasi krisis kampus",
+  "sh": "Pedoman krisis",
+  "tags": [
+   "komunikasi",
+   "citra",
+   "aduan"
+  ],
+  "f": "Urutan akui, jelaskan, tindak lanjut, perbarui berkala; satu juru bicara."
+ },
+ {
+  "id": "K8",
+  "ty": "Dokumen teknis",
+  "n": "Sertifikat struktur dan spesifikasi tenda vendor",
+  "sh": "Sertifikat tenda",
+  "tags": [
+   "keselamatan",
+   "cuaca",
+   "kapasitas"
+  ],
+  "f": "Beban angin rencana, kapasitas, dan hasil inspeksi sebelum acara."
+ },
+ {
+  "id": "K9",
+  "ty": "Data internal",
+  "n": "Kapasitas lokasi vs jumlah peserta per sesi",
+  "sh": "Data kapasitas",
+  "tags": [
+   "kapasitas",
+   "pendamping",
+   "lokasi"
+  ],
+  "f": "Perbandingan daya tampung gedung, tenda, dan jumlah wisudawan plus pendamping."
+ }
+]
